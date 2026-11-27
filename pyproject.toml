@@ -1,0 +1,25 @@
+[build-system]
+requires = ["setuptools>=68"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "clearcaption-x"
+version = "0.1.0"
+description = "Scrape X (Twitter) tweets from Python without the X API: search, account timelines, reply threads. No duplicates, dates that work."
+readme = "README.md"
+requires-python = ">=3.8"
+license = "MIT"
+authors = [{ name = "ClearCaption" }]
+dependencies = ["requests>=2.20"]
+keywords = ["twitter", "x", "tweets", "scraper", "twitter-api", "twitter-scraper", "social-media", "apify"]
+classifiers = ["Programming Language :: Python :: 3", "Operating System :: OS Independent", "Topic :: Internet"]
+
+[project.scripts]
+clearcaption-x = "clearcaption_x:main"
+
+[project.urls]
+Homepage = "https://apify.com/clearcaption/x-tweet-scraper-complete"
+Repository = "https://github.com/Andrii2203/clearcaption-x-tweets"
+
+[tool.setuptools]
+py-modules = ["clearcaption_x"]
