@@ -51,4 +51,10 @@ try:
 except cx.ScrapeError as e:
     err = e
 ok += err is not None and len(err.items) == 7 and "provider down" in str(err)   # partial data kept
-print(f"PASSED {ok} of 5")
+calls.clear(); state.update(polls=0, n=3, status="SUCCEEDED")
+cx.user_tweets("nasa", token="T", relations=["followers"])
+ok += calls[0][2] == {"twitterHandles": ["nasa"], "maxItems": 100, "relations": ["followers"]}   # any actor field passes through
+calls.clear(); state.update(polls=0, n=3)
+cx.replies("1", token="T", maxDepth=1)
+ok += calls[0][2]["maxDepth"] == 1
+print(f"PASSED {ok} of 7")
